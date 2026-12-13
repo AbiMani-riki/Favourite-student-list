@@ -1,38 +1,181 @@
-.App {
-  text-align: center;
+/* ===== GLOBAL STYLING ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  background: #f4f5ff;
+  color: #25264a;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+/* ===== NAVBAR ===== */
+.navbar {
+  background: linear-gradient(135deg, #5146d8, #7965ed);
   color: white;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(65, 55, 180, 0.2);
 }
 
-.App-link {
-  color: #61dafb;
+.navbar h2 {
+  font-size: 25px;
+  font-weight: 700;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.navbar div {
+  display: flex;
+  gap: 30px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: #ffe28a;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container {
+  width: 85%;
+  max-width: 1200px;
+  margin: 50px auto;
+}
+
+.container h1 {
+  text-align: center;
+  font-size: 32px;
+  color: #4035a5;
+  margin-bottom: 35px;
+}
+
+/* ===== STUDENT GRID ===== */
+.student-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* ===== STUDENT CARD ===== */
+.student-card {
+  background: white;
+  padding: 30px 22px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(60, 55, 130, 0.08);
+  border: 1px solid #eceaff;
+  transition: all 0.3s ease;
+}
+
+.student-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 28px rgba(80, 65, 190, 0.15);
+}
+
+/* Student name */
+.student-card h3 {
+  font-size: 21px;
+  color: #39318d;
+  margin-bottom: 12px;
+}
+
+/* Roll number */
+.student-card p {
+  color: #777997;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+/* ===== BUTTONS ===== */
+.student-card button {
+  background: linear-gradient(135deg, #6254df, #8876f2);
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.student-card button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(98, 84, 223, 0.3);
+}
+
+.student-card button:disabled {
+  background: #b8b6cc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===== REMOVE BUTTON ===== */
+.student-card .remove-btn {
+  background: linear-gradient(135deg, #ed5268, #f17b8a);
+}
+
+.student-card .remove-btn:hover {
+  box-shadow: 0 5px 15px rgba(237, 82, 104, 0.3);
+}
+
+/* ===== EMPTY MESSAGE ===== */
+.empty {
+  background: white;
+  padding: 35px;
+  border-radius: 15px;
+  text-align: center;
+  color: #777997;
+  font-size: 18px;
+  box-shadow: 0 5px 20px rgba(60, 55, 130, 0.07);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 900px) {
+  .student-list {
+    grid-template-columns: repeat(2, 1fr);
   }
-  to {
-    transform: rotate(360deg);
+
+  .container {
+    width: 90%;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .navbar div {
+    gap: 18px;
+  }
+
+  .navbar a {
+    font-size: 13px;
+  }
+
+  .student-list {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    width: 90%;
+    margin: 35px auto;
+  }
+
+  .container h1 {
+    font-size: 25px;
   }
 }
